@@ -1,4 +1,3 @@
-import CertificateList from "@/components/ui/CertificateList";
 import SectionTitle from "@/components/ui/SectionTitle";
 import { education } from "@/data/profile";
 
