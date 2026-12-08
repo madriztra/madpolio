@@ -1,0 +1,178 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--bg: 241 239 234;
+		--surface: 250 249 246;
+		--fg: 17 17 17;
+		--muted: 85 82 78;
+		--subtle: 135 131 125;
+		--line: 216 212 204;
+		--accent: 23 178 255;
+		color-scheme: light;
+	}
+
+	.dark {
+		--bg: 14 14 13;
+		--surface: 24 24 22;
+		--fg: 240 238 233;
+		--muted: 163 160 153;
+		--subtle: 112 109 103;
+		--line: 44 43 40;
+		--accent: 23 178 255;
+		color-scheme: dark;
+	}
+
+	html {
+		scroll-behavior: smooth;
+		scroll-padding-top: 4rem;
+	}
+
+	body {
+		@apply bg-bg font-sans text-fg antialiased;
+	}
+
+	::selection {
+		background: rgb(var(--accent));
+		color: #111;
+	}
+
+	:focus-visible {
+		outline: 2px solid rgb(var(--accent));
+		outline-offset: 3px;
+		border-radius: 4px;
+	}
+}
+
+@layer components {
+	.wrap {
+		@apply mx-auto w-full max-w-[1400px] px-5 sm:px-8;
+	}
+
+	.tag {
+		@apply font-mono text-[11px] uppercase tracking-[0.16em] text-muted;
+	}
+
+	.link {
+		@apply underline decoration-accent decoration-2 underline-offset-[6px] transition-colors hover:text-accent;
+	}
+
+	.btn {
+		@apply inline-flex h-12 items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold transition-colors duration-300 disabled:cursor-not-allowed disabled:opacity-60;
+	}
+
+	.btn-primary {
+		@apply btn bg-accent text-ink hover:bg-fg hover:text-bg;
+	}
+
+	.btn-secondary {
+		@apply btn border border-fg/20 text-fg hover:border-fg hover:bg-fg hover:text-bg;
+	}
+
+	.icon-btn {
+		@apply inline-flex size-10 items-center justify-center rounded-full text-muted transition-colors duration-300 hover:bg-fg/5 hover:text-fg;
+	}
+
+	.label {
+		@apply tag mb-1 block;
+	}
+
+	.field {
+		@apply w-full border-0 border-b border-line bg-transparent px-0 py-3 text-lg text-fg placeholder:text-subtle transition-colors focus:border-accent focus:outline-none focus:ring-0;
+	}
+
+	.outline-text {
+		color: transparent;
+		-webkit-text-stroke: 1px rgb(var(--fg) / 0.35);
+	}
+}
+
+/* Film grain over the whole page */
+.grain {
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Isometric stack in the hero */
+@property --spread {
+	syntax: "<length>";
+	inherits: true;
+	initial-value: 0px;
+}
+
+.stack {
+	--spread: 0px;
+	transition: --spread 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.stack-layer {
+	transform: translateY(calc(var(--i) * var(--spread) * -1));
+}
+
+.stack:hover {
+	--spread: 18px;
+}
+
+.stack-packet {
+	animation: packet 3.2s cubic-bezier(0.5, 0, 0.3, 1) infinite;
+}
+
+@keyframes packet {
+	0% {
+		transform: translateY(0);
+		opacity: 0;
+	}
+	12% {
+		opacity: 1;
+	}
+	80% {
+		opacity: 1;
+	}
+	100% {
+		transform: translateY(-204px);
+		opacity: 0;
+	}
+}
+
+/* Scrolling band of technologies */
+.marquee-track {
+	animation: marquee 40s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+	animation-play-state: paused;
+}
+
+@keyframes marquee {
+	to {
+		transform: translateX(-50%);
+	}
+}
+
+/* Scroll reveal: content is only hidden once JS has confirmed it can reveal it. */
+@media (prefers-reduced-motion: no-preference) {
+	.js [data-reveal] {
+		opacity: 0;
+		transform: translateY(24px);
+		transition:
+			opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1)
+			transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+	}
+
+	.js [data-reveal].is-visible {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
+
+	.stack-packet,
+	.marquee-track {
+		animation: none;
+	}
+}
