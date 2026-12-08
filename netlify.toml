@@ -1,0 +1,4 @@
+[build]
+  # Netlify installs dependencies automatically before running this command.
+  command = "npm run build"
+  publish = ".next"
